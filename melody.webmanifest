@@ -1,0 +1,17 @@
+{
+  "id": "./melody.html",
+  "name": "My tennis playbook",
+  "short_name": "My Tennis",
+  "description": "Swings and practice games to read by herself.",
+  "start_url": "./melody.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c94b2e",
+  "theme_color": "#c94b2e",
+  "icons": [
+    {"src": "melody-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "melody-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "melody-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
