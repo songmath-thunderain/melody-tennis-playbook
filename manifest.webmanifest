@@ -1,0 +1,16 @@
+{
+  "name": "Melody's tennis playbook",
+  "short_name": "Melody Tennis",
+  "description": "Coaches' notes, shot tips and practice drills.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c94b2e",
+  "theme_color": "#c94b2e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
