@@ -5,13 +5,12 @@ const HOME = document.documentElement.dataset.start || 'now'; // melody.html ope
 const tip = x => typeof x === 'string' ? x : `${x.t} <time>${x.d}</time>`;
 const ul = a => `<ul>${a.map(x => `<li>${tip(x)}</li>`).join('')}</ul>`;
 const drillBy = id => DRILLS.find(d => d.id === id);
-const CATS = ['All', ...new Set(DRILLS.map(d => d.cat))];
-let raf = 0, timer = 0, playing = false, swing = null, slow = false, cat = 'All', kid = false;
+let raf = 0, timer = 0, playing = false, swing = null, slow = false, kid = false;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 /* Suggested drills can be hidden. The choice stays on this device and applies to both versions. */
-const hidden = new Set(load('melody.hiddenDrills', []));
+const hidden = new Set(load('melody.hiddenDrills', []).filter(drillBy));
 const saveHidden = () => save('melody.hiddenDrills', [...hidden]);
 const shown = d => d && !(d.src === 'added' && hidden.has(d.id));
 
@@ -67,12 +66,9 @@ function drawCourt(t) {
   const st = steps()[step], w = (a, b, c, d, n = 2.5) => `<path d="${line([[a, b], [c, d]])}" stroke="#fff" stroke-width="${n}"/>`;
   let g = `<rect x="${X(-5.485)}" y="0" width="${10.97 * S}" height="${Y(0)}" fill="#c94b2e"/>`
     + w(-5.485, 0, 5.485, 0, 4) + [-5.485, -4.115, 4.115, 5.485].map(x => w(x, 0, x, 15.6)).join('') + w(-4.115, 5.485, 4.115, 5.485) + w(0, 5.485, 0, 15.6) + w(0, 0, 0, .3)
-    + `<path d="${line([[-5.9, 11.885], [5.9, 11.885]])}" stroke="#33182b" stroke-width="7"/><path d="${line([[-5.9, 11.885], [5.9, 11.885]])}" stroke="#fff" stroke-width="3"/><text x="${X(-5.3)}" y="${Y(drill.rope ? 11.2 : 12.1)}" fill="#fff" font-size="15" font-weight="700">Net</text>`;
-  if (drill.rope) g += `<path d="${line([[-5.9, 12.15], [5.9, 12.15]])}" stroke="#e6f24a" stroke-width="3"/><text x="${X(-5.3)}" y="${Y(12.4)}" fill="#fff" font-size="15" font-weight="700">String above the net</text>`;
-  if (st.fence) g += `<path d="${line([[-5.9, -2.5], [5.9, -2.5]])}" stroke="#33182b" stroke-width="7" stroke-dasharray="4 4"/><text x="${X(-5.7)}" y="${Y(-2.05)}" fill="#fff" font-size="15" font-weight="700">Fence</text>`;
-  if (drill.target) g += `<circle cx="${X(drill.target[0])}" cy="${Y(drill.target[1])}" r="30" fill="#fff" opacity=".3"/><circle cx="${X(drill.target[0])}" cy="${Y(drill.target[1])}" r="30" fill="none" stroke="#fff" stroke-width="3"/>`;
+    + `<path d="${line([[-5.9, 11.885], [5.9, 11.885]])}" stroke="#33182b" stroke-width="7"/><path d="${line([[-5.9, 11.885], [5.9, 11.885]])}" stroke="#fff" stroke-width="3"/><text x="${X(-5.3)}" y="${Y(12.1)}" fill="#fff" font-size="15" font-weight="700">Net</text>`;
   if (drill.ladder) { const [a, b] = drill.ladder; for (let y = a[1]; y < b[1]; y += .6) g += `<rect x="${X(a[0] - .6)}" y="${Y(y + .6)}" width="${1.2 * S}" height="${.6 * S}" fill="none" stroke="#e6f24a" stroke-width="2.5"/>`; }
-  g += (drill.cones || []).map(([x, y]) => `<path d="M${X(x)} ${Y(y) - 13}l9 20h-18z" fill="#e6f24a" stroke="#33182b" stroke-width="2"/>`).join('') + (drill.balls || []).map(b => dot(b, 7)).join('');
+  g += (drill.cones || []).map(([x, y]) => `<path d="M${X(x)} ${Y(y) - 13}l9 20h-18z" fill="#e6f24a" stroke="#33182b" stroke-width="2"/>`).join('');
   const pos = {...st.at};
   for (const [k, p] of Object.entries(st.move || {})) {
     pos[k] = along(p, t);
@@ -132,10 +128,9 @@ function shots(id) {
   if (s.swing) mountSwing(s.swing);
 }
 function drills() {
-  const by = src => DRILLS.filter(d => d.src === src && shown(d) && (cat === 'All' || d.cat === cat)), a = by('coach'), b = by('added');
-  $('page').innerHTML = `<section class="in"><div class="pick" role="group" aria-label="Show">${CATS.map(c => `<button data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join('')}</div>
-  ${a.length ? `<h2 style="margin-top:24px">Coaches' drills</h2>${cards(a)}` : ''}</section>
-  <section class="tint"><div class="in"><h2>Suggested drills</h2><p class="soft">Not from her coaches. Picked for a serious 7-year-old, so check new ones with them first.</p>${cards(b)}
+  const by = src => DRILLS.filter(d => d.src === src && shown(d)), a = by('coach'), b = by('added');
+  $('page').innerHTML = `<section class="in"><h2>Coaches' drills</h2>${cards(a)}</section>
+  <section class="tint"><div class="in"><h2>Footwork basics</h2><p class="soft">Suggested, not from her coaches, so check them with a coach first.</p>${cards(b)}
   ${hidden.size ? `<p style="margin-top:14px"><button class="link" data-restore>Bring back hidden drills (${hidden.size})</button></p>` : ''}</div></section>`;
 }
 const court = '<svg id="court" viewBox="0 0 360 552" role="img"></svg>';
@@ -171,8 +166,7 @@ function kidHome() {
 }
 function kidSwings() { $('page').innerHTML = panel('forehand', true); mountSwing('forehand'); }
 function kidGames() {
-  $('page').innerHTML = CATS.slice(1).map((c, i) => [c, DRILLS.filter(d => d.cat === c && shown(d)), i]).filter(x => x[1].length)
-    .map(([c, l, i]) => `<section class="${i % 2 ? 'tint' : ''}"><div class="in"><h2>${c === 'Footwork' ? 'Fast feet' : c === 'Rally' ? 'Rally games' : c}</h2>${games(l)}</div></section>`).join('');
+  $('page').innerHTML = `<section class="in"><h2>My games</h2>${games(DRILLS)}</section>`;
 }
 function kidGame(id) {
   drill = drillBy(id); vari = 0; step = 0; const k = KID[id];
@@ -215,7 +209,6 @@ document.addEventListener('click', e => {
   else if (b.id === 'dPlay') playDrill();
   else if (v.s) { halt(); step = +v.s; runStep(); }
   else if (v.v) { halt(); vari = +v.v; step = 0; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawCourt(1); renderSteps(); }
-  else if (v.cat) { cat = v.cat; drills(); }
   else if (v.n) { const t = doneToday(), n = +v.n; t.n[drill.id] = t.n[drill.id] === n ? n - 1 : n; save('melody.today', t); drawCount(); }
   else if ('read' in v) readAloud(b.closest('.swing') ? $('swT').textContent : [...b.closest('section').querySelectorAll('.rules li')].map(x => x.textContent).join(' '));
   else if (v.hide) { hidden.add(v.hide); saveHidden(); location.hash = 'drills'; }
