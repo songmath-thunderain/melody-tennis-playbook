@@ -1,11 +1,11 @@
 /* Everything the playbook says lives in this file.
-   Tips: a string, or {t: text, d: 'date of the lesson it came from'}.
+   Tips: a string, or {t: text, d: 'lesson date, MM/DD/YY'}.
    Drills: src 'coach' = from the coaches' notes, src 'added' = suggested. Keep this list short: only footwork basics are added.
    cat: the label on the drill card. KID holds the words Melody sees for the same drill.
    Court units are metres. x: + is Melody's forehand side. y: 0 is her baseline, 11.9 is the net. */
 
 const NOW = {
-  date: '12/22/2026',
+  date: '12/22/26',
   cues: [
     {t: 'Racquet up first, then down on the side', why: 'This builds the C shape on the forehand.', go: 'shot-forehand'},
     {t: 'Leave space to the ball', why: 'Her body sometimes gets too close. Stay back a little.', go: 'shot-footwork'},
@@ -38,12 +38,12 @@ const SHOTS = [
 { id: 'forehand', name: 'Forehand', swing: 'forehand',
   focus: ['Stop sign', 'Big C on the side', 'Finish on the shoulder'],
   sections: [
-    {h: 'Grip', items: [{t: 'Leave a one-finger gap to the bottom of the racquet.', d: '12/18'}]},
+    {h: 'Grip', items: [{t: 'Leave a one-finger gap to the bottom of the racquet.', d: '12/18/26'}]},
     {h: 'Take the racquet back', items: [
       'After the turn, get to the stop-sign ready position.',
-      {t: 'Racquet goes up first, then down on the side. This reinforces the C shape.', d: '12/22'},
-      {t: 'Keep the racquet on the right side of the body as much as possible. That makes a big C and closes the racquet face.', d: '12/10'},
-      {t: 'Taking it back too far encourages the racquet face to open.', d: '12/10'}]},
+      {t: 'Racquet goes up first, then down on the side. This reinforces the C shape.', d: '12/22/26'},
+      {t: 'Keep the racquet on the right side of the body as much as possible. That makes a big C and closes the racquet face.', d: '12/10/26'},
+      {t: 'Taking it back too far encourages the racquet face to open.', d: '12/10/26'}]},
     {h: 'Hit', items: [
       'Let the hand go through first and push the ball.',
       'Keep the same angle, with the racquet face closed.',
@@ -65,7 +65,7 @@ const SHOTS = [
     {h: 'Feet and balance', items: [
       'Step the right foot forward to help the body weight transfer.',
       'Feet must be set before contact.',
-      {t: 'Keep the stance closed and contact the ball before moving the foot up. Then bring up the leg.', d: '12/18'},
+      {t: 'Keep the stance closed and contact the ball before moving the foot up. Then bring up the leg.', d: '12/18/26'},
       'Stay stable. As she gets more stable, the chest stays sideways longer: stop, then hit.']},
     {h: 'Contact', items: [
       'Focus on the arm extension.',
@@ -75,8 +75,8 @@ const SHOTS = [
   focus: ['Small steps first', 'Leave space', 'Recover to the middle'],
   sections: [
     {h: 'Space', items: [
-      {t: 'Sometimes the body gets too close to the ball. Stay back a little.', d: '12/22'},
-      {t: 'The chest keeps facing sideways.', d: '12/22'}]},
+      {t: 'Sometimes the body gets too close to the ball. Stay back a little.', d: '12/22/26'},
+      {t: 'The chest keeps facing sideways.', d: '12/22/26'}]},
     {h: 'Moving to the ball', items: [
       'Turn first, then run.',
       'Start with small steps, not one big one.',
@@ -192,13 +192,13 @@ function side(s) {
 
 /* The coaches' notes in date order, newest first. */
 const LOG = [
-{ date: 'Tuesday, 12/22/2026', parts: [
+{ date: 'Tuesday, 12/22/26', parts: [
   ['Both sides', ['Sometimes the body gets too close to the ball and needs to stay back a little. Chest keeps facing sideways.']],
   ['Forehand', ['Racquet goes up first and then down on the side, to help reinforce the C shape on the side.']]]},
-{ date: 'Friday, 12/18/2026', parts: [
+{ date: 'Friday, 12/18/26', parts: [
   ['Forehand', ['Grip: one-finger gap to the bottom of the racquet.']],
   ['Backhand', ['Contact the ball before moving the foot up. Keep the stance closed, then bring up the leg.']]]},
-{ date: 'Thursday, 12/10/2026', parts: [
+{ date: 'Thursday, 12/10/26', parts: [
   ['Forehand', ['Racquet stays on the right side of the body as much as possible. Taking it back too much encourages opening up the racquet. Staying on one side encourages a big C shape and closes the racquet face.']]]},
 { date: 'Starting notes', parts: [
   ['General', ['When turning, keep the racquet up.', 'Forehand after the turn: have a stop-sign ready position.', 'Let the hand go through first, push the ball, keep the same angle (racquet face closed).', 'Ready position is more important than hitting the ball.']],
@@ -228,3 +228,4 @@ backhand: { net: 'left', at: [0, .5, .85, 1.35, 1.68, 1.86, 2.4], contact: 4, fr
   {t: 'Extend the left arm', k: 'Reach far.', d: 'Reach out toward the net.', neck: [160,100], hip: [158,170], back: [[148,110],[188,120],[222,110]], front: [[176,110],[206,132],[232,114]], r: [262,66], feet: [[112,250],[204,250]], knees: [[126,210],[196,212]]},
   {t: 'Then the leg comes up', k: 'Now your back leg comes up.', d: 'Bring up the leg only after the hit.', neck: [166,100], hip: [168,168], back: [[154,110],[196,108],[186,82]], front: [[178,112],[212,118],[194,86]], r: [130,60], feet: [[176,236],[204,250]], knees: [[176,202],[196,210]]}]}
 };
+
